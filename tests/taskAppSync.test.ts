@@ -285,9 +285,9 @@ describe('staying in step', () => {
   });
 
   it('pairs the same title on the same day instead of duplicating it on both sides', async () => {
-    taskApp.add('b-thesis', 'Granta', '2026-09-30');
+    taskApp.add('b-thesis', 'Paper Boats', '2026-09-12');
     taskApp.add('b-thesis', 'Only in the task app', '2026-10-30');
-    store.addItem(fields('granta', { timing: on('2026-09-30') }));
+    store.addItem(fields('paper boats', { timing: on('2026-09-12') }));
     store.addItem(fields('Only in Timeline', { timing: on('2026-11-30') }));
 
     expect(await preview(taskApp)).toEqual({ toTimeline: 1, toTaskApp: 1, matched: 1, held: 0 });
@@ -297,10 +297,10 @@ describe('staying in step', () => {
   });
 
   it('never pairs a second Timeline item with a task-app item that is already linked', async () => {
-    const p = taskApp.add('b-thesis', 'Granta', '2026-09-30');
+    const p = taskApp.add('b-thesis', 'Paper Boats', '2026-09-12');
     await sync();
-    store.addItem(fields('Granta', { timing: on('2026-09-30') })); // the same thing typed in again on the Timeline
-    taskApp.edit(p.id, { dueDate: '2026-09-30' }); // The task app touches the item, so it shows up in this run's changes
+    store.addItem(fields('Paper Boats', { timing: on('2026-09-12') })); // the same thing typed in again on the Timeline
+    taskApp.edit(p.id, { dueDate: '2026-09-12' }); // The task app touches the item, so it shows up in this run's changes
     expect(await sync()).toEqual({ toTimeline: 0, toTaskApp: 1 });
     expect(taskApp.items.size).toBe(2);
     const links = store.getState().taskApp.links;
