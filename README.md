@@ -8,7 +8,7 @@ year"). Timetravel keeps vague dates vague instead of forcing them onto one day,
 and still puts everything in order on one scrolling page.
 
 It runs locally: a small Express server keeps one JSON file on your computer, and a
-React client draws the timeline. Claude is only called when you press a button.
+React client draws the timeline. An AI model is only called when you press a button.
 
 ![The timeline: overdue items, hard deadlines on the left of the spine, plans and stretches on the right, and the "Coming up" note](docs/screenshots/timeline.png)
 
@@ -22,7 +22,7 @@ React client draws the timeline. Claude is only called when you press a button.
   `Portfolio review Mar 17 2027 at 5pm`, `spring 2027` or `Sep to Dec`.
 - **Coming up note.** A sticky note lists what's overdue and what falls in the next
   week, two weeks and month. The three windows are adjustable in Settings.
-- **Import and review.** Paste notes or a newsletter, upload a CSV, or ask Claude to
+- **Import and review.** Paste notes or a newsletter, upload a CSV, or have an AI model
   pull items out of messy prose. Nothing reaches the timeline until you keep it on
   the Review screen, where each proposal shows the exact line it came from.
 - **Branches.** Separate "what if" timelines (moving somewhere, going back to
@@ -45,7 +45,7 @@ React client draws the timeline. Claude is only called when you press a button.
 - **Layout.** `src/layout/layoutTimeline.ts` turns items into a grid of month rows,
   collapsing runs of empty months, stacking deadlines by month, and packing
   multi-month plans into lanes. A busy month simply grows taller.
-- **Claude proposes, the parser decides.** "Extract with Claude"
+- **The model proposes, the parser decides.** The extract button
   (`server/ai/extract.ts`) asks for items with the timing as worded plus a verbatim
   quote. The local parser then resolves and clamps the dates, quotes that don't
   appear in the source are flagged, and near-duplicates of existing items are
@@ -77,15 +77,15 @@ builds the client and serves everything on http://localhost:6379.
 Data lives in `./data/timeline.json` unless `TIMELINE_DATA` says otherwise. To start
 from an empty timeline, skip the seed or delete `./data`.
 
-## Claude
+## AI features
 
-Only "Extract with Claude" uses Claude; everything else, including the line-by-line
+Only the extract button uses an AI model; everything else, including the line-by-line
 and CSV imports, works without it. It runs through the
 [Claude Agent SDK](https://docs.claude.com/en/api/agent-sdk/overview), which uses
 **Claude Code installed and signed in** on the same computer: run `claude` once and
 sign in. The app deliberately strips `ANTHROPIC_API_KEY` and similar variables from
 the Claude subprocess so it always uses that subscription and never bills per token.
-Settings shows whether Claude is available.
+Settings shows whether it is available.
 
 ## Tests
 
